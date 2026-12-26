@@ -1,0 +1,163 @@
+# ============================================================
+# PoE 2 Version 1.0 Loot Filter — Universal (All Classes)
+# Stage: endgame | Strictness: 5 — Uber Strict | Palette: crimson
+# Generated locally in browser at poe2lootfilters.com
+# Install folder: Documents\My Games\Path of Exile 2\
+# ============================================================
+
+# [01] Tier 0 Jackpot Currency (Mirror / Divine / Perfect Jeweller)
+Show
+    Class == "Stackable Currency"
+    BaseType == "Mirror of Kalandra" "Divine Orb" "Perfect Jeweller's Orb"
+    SetFontSize 45
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 80 80 255
+    SetBackgroundColor 190 18 28 255
+    PlayAlertSound 6 300
+    MinimapIcon 0 Red Star
+    PlayEffect Red
+
+# [02] Tier 1 Core Trade Currency (Exalted / Chaos / Greater Jeweller / Annulment / Chance)
+Show
+    Class == "Stackable Currency"
+    BaseType == "Exalted Orb" "Chaos Orb" "Greater Jeweller's Orb" "Orb of Annulment" "Orb of Chance" "Vaal Orb"
+    SetFontSize 42
+    SetTextColor 255 195 160 255
+    SetBorderColor 235 88 88 255
+    SetBackgroundColor 44 16 20 245
+    PlayAlertSound 1 270
+    MinimapIcon 1 Red Circle
+    PlayEffect Red
+
+# [03] Tier 2 Crafting & Quality Currency
+Show
+    Class == "Stackable Currency"
+    BaseType == "Regal Orb" "Orb of Alchemy" "Artificer's Orb" "Gemcutter's Prism" "Glassblower's Bauble" "Lesser Jeweller's Orb" "Blacksmith's Whetstone" "Armourer's Scrap" "Arcanist's Etcher"
+    SetFontSize 36
+    SetTextColor 255 195 160 255
+    SetBorderColor 235 88 88 255
+    SetBackgroundColor 20 22 30 240
+    PlayAlertSound 2 210
+    MinimapIcon 2 Red Circle
+
+# [04] Low Currency Hidden in Strict / Endgame Mode
+Hide
+    Class == "Stackable Currency"
+    BaseType == "Scroll of Wisdom" "Orb of Transmutation" "Orb of Augmentation"
+    AreaLevel >= 65
+    SetFontSize 24
+
+# [05] Gold Pile Visibility
+Show
+    BaseType == "Gold"
+    StackSize >= 1000
+    SetFontSize 38
+    SetTextColor 255 215 80 255
+    SetBorderColor 224 176 75 255
+    SetBackgroundColor 28 22 10 235
+    PlayEffect Yellow Temp
+
+Hide
+    BaseType == "Gold"
+    StackSize < 1000
+    SetFontSize 22
+
+# [06] Pinnacle Keys, Precursor Tablets & High-Tier Waystones
+Show
+    Class == "Pinnacle Keys" "Tablet"
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 80 80 255
+    SetBackgroundColor 190 18 28 255
+    PlayAlertSound 6 285
+    MinimapIcon 0 Orange Diamond
+    PlayEffect Orange
+
+# [07] Waystones (Tier 14+ Highlighted)
+Show
+    Class == "Waystones"
+    WaystoneTier >= 14
+    SetFontSize 42
+    SetTextColor 255 220 140 255
+    SetBorderColor 240 160 60 255
+    SetBackgroundColor 38 24 14 245
+    PlayAlertSound 4 255
+    MinimapIcon 1 Orange Square
+    PlayEffect Orange
+
+Hide
+    Class == "Waystones"
+    WaystoneTier < 14
+    SetFontSize 24
+
+# [08] Uncut Skill, Spirit & Support Gems
+Show
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel >= 19
+    SetFontSize 40
+    SetTextColor 255 160 210 255
+    SetBorderColor 215 80 150 255
+    SetBackgroundColor 38 14 28 245
+    PlayAlertSound 3 240
+    MinimapIcon 1 Pink Triangle
+    PlayEffect Pink Temp
+
+Show
+    BaseType "Uncut Support Gem"
+    SetFontSize 40
+    SetTextColor 255 160 210 255
+    SetBorderColor 215 80 150 255
+    SetBackgroundColor 38 14 28 245
+    PlayAlertSound 3 240
+    MinimapIcon 1 Pink Triangle
+    PlayEffect Pink Temp
+
+# [09] Runes, Soul Cores, Charms & Jewels
+Show
+    Class == "Augment" "Jewels" "Charms"
+    SetFontSize 38
+    SetTextColor 255 160 210 255
+    SetBorderColor 215 80 150 255
+    SetBackgroundColor 18 24 32 240
+    PlayAlertSound 2 195
+    MinimapIcon 2 Pink Diamond
+
+# [10] Unique Equipment & Relics
+Show
+    Rarity == Unique
+    SetFontSize 43
+    SetTextColor 255 150 65 255
+    SetBorderColor 235 120 40 255
+    SetBackgroundColor 42 20 10 250
+    PlayAlertSound 5 285
+    MinimapIcon 0 Orange Star
+    PlayEffect Orange
+
+# [13] Rare Jewellery (Rings, Amulets, Belts)
+Show
+    Class == "Rings" "Amulets" "Belts"
+    Rarity >= Rare
+    SetFontSize 38
+    SetTextColor 250 210 140 255
+    SetBorderColor 205 90 70 255
+    SetBackgroundColor 30 18 18 235
+
+# [15] Prospero’s Coin
+Show
+    Class == "Coin"
+    SetFontSize 40
+    SetTextColor 255 195 160 255
+    SetBorderColor 235 88 88 255
+    MinimapIcon 1 Red Circle
+
+Show
+    Class == "Stackable Currency" "Quest Items" "Instance Local Items"
+    SetFontSize 34
+    SetTextColor 240 220 170 255
+    SetBackgroundColor 20 20 26 235
+
+# [16] High-Strictness Gear Clutter Suppression
+Hide
+    Rarity <= Rare
+    AreaLevel >= 65
+    SetFontSize 20
